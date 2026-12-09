@@ -15,9 +15,11 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1c050c2fb29eb96c.mp4" data-background-video-muted="">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/03764002ade8af20.mp4" data-background-video-muted="">
+<aside class="notes" data-markdown="">Este video trata sobre los árboles B más, la estructura detrás de los índices de las bases de datos.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/94f1b96e9768114c.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b8b6b35037e8e5e6.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2245e8c91c4f9224.mp4">
 <aside class="notes" data-markdown="">Imagina el registro académico de una universidad enorme: diez millones de estudiantes, cada uno con su código.</aside>
@@ -25,10 +27,11 @@
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a5d2f8dde845928.mp4">
 <aside class="notes" data-markdown="">Necesitamos tres cosas: buscar un código, listar todos los códigos de un rango, y agregar estudiantes nuevos.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7192600af9042655.mp4">
-<aside class="notes" data-markdown="">Y un supuesto clave: los datos están en bloques de cien registros, y leer un bloque es muy costoso. Contaremos lecturas de bloques.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a19b1b46029e4ce9.mp4">
+<aside class="notes" data-markdown="">Y un supuesto clave: los datos están en bloques de cien registros, y queremos leer la menor cantidad de bloques posible, porque cada lectura es muy costosa.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9c50f02ec0870f14.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2fa98d458c9e1761.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a43fa0bf9d9a0162.mp4">
 <aside class="notes" data-markdown="">Diez millones de registros son cien mil bloques. Si los leemos uno por uno, una búsqueda puede costar cien mil lecturas.</aside>
@@ -40,20 +43,28 @@
 <aside class="notes" data-markdown="">Pero insertar un estudiante nuevo en orden obliga a correr, en promedio, la mitad de los bloques. Eso no sirve.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9e08f5cc41a1486f.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/5f2478977d41570a.mp4">
-<aside class="notes" data-markdown="">Un árbol binario de búsqueda balanceado, como el rojo-negro, resuelve las tres operaciones en tiempo logarítmico.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/252f80cb458ded19.mp4">
+<aside class="notes" data-markdown="">Los árboles binarios de búsqueda resuelven las tres operaciones, y los balanceados lo hacen en tiempo logarítmico.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/39d854e429119d44.mp4">
-<aside class="notes" data-markdown="">Pero aquí cada nodo vive en su propio bloque. Bajar un nivel es una lectura costosa más.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bf1d5e6d5c78a71a.mp4">
+<aside class="notes" data-markdown="">Pero ahora cada nodo es un bloque: queremos leer la menor cantidad de nodos posible, porque cada lectura es muy costosa.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9773eaadaf797b72.mp4">
-<aside class="notes" data-markdown="">Con diez millones de llaves, la altura es de unos veinticuatro niveles, y en un rojo-negro puede llegar a cuarenta y seis. Demasiadas lecturas.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/74fe03bbca7ab268.mp4">
+<aside class="notes" data-markdown="">Un árbol binario de búsqueda sin balancear, en el peor caso, es una lista: diez millones de lecturas.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ffc34afe93823d72.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bf341cc3c63436cf.mp4">
+<aside class="notes" data-markdown="">Uno balanceado ideal tiene unos veinticuatro niveles, el logaritmo en base dos de diez millones.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a705bc8f9295cc4a.mp4">
+<aside class="notes" data-markdown="">Y un rojo-negro, en el peor caso, puede llegar a cuarenta y seis. Siguen siendo demasiadas lecturas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/05dd91dc990e1905.mp4">
 <aside class="notes" data-markdown="">Y una consulta por rango es peor: recorre el árbol subiendo y bajando, y cada nodo visitado puede estar en un bloque distinto.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c37b207977318bcb.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0ec6802c0f85f4a9.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cf0df8490a9146ae.mp4">
 <aside class="notes" data-markdown="">¿Y si cada nodo ocupara un bloque entero, con cientos de llaves y cientos de hijos?</aside>
@@ -62,6 +73,7 @@
 <aside class="notes" data-markdown="">El árbol quedaría bajo y ancho: con diez millones de llaves, bastan unas cuatro lecturas. Esa es la idea del árbol B más.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/99b0a9e916296cd1.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3f2ec7dd50147c4f.mp4">
 <aside class="notes" data-markdown="">El árbol B lo publicaron Rudolf Bayer y Edward McCreight en 1970, cuando trabajaban en los laboratorios de investigación de Boeing.</aside>
@@ -72,15 +84,35 @@
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/34147c9d79619ace.mp4">
 <aside class="notes" data-markdown="">El signo más sí tiene un significado claro: marca la variante que guarda todos los datos en las hojas y las enlaza en orden.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/22b2431a351cc011.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3bab81733eb73871.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3f2fe4b69b10fba6.mp4">
+<aside class="notes" data-markdown="">Antes de ver los nodos, definamos el orden. El orden de un árbol B más es el número máximo de hijos que puede tener un nodo.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/76c8306e1a5313c3.mp4">
+<aside class="notes" data-markdown="">Si el orden es m, cada nodo guarda como máximo m menos una llaves, porque m menos una llaves separan m rangos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f2760d9409029ca3.mp4">
+<aside class="notes" data-markdown="">Y para no desperdiciar espacio, todo nodo que no sea la raíz debe quedar al menos medio lleno.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f46c509438019083.mp4">
+<aside class="notes" data-markdown="">Por ejemplo, un nodo de orden tres tiene hasta dos llaves y tres hijos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/11947afa730e6b17.mp4">
+<aside class="notes" data-markdown="">Uno de orden cinco tiene hasta cuatro llaves y cinco hijos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bbad2f5e5e0e2656.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e69c58467d34323b.mp4">
-<aside class="notes" data-markdown="">Cada nodo guarda varias llaves ordenadas. Aquí usaremos orden cuatro: hasta tres llaves y cuatro hijos por nodo.</aside>
+<aside class="notes" data-markdown="">En los ejemplos usaremos orden cuatro: hasta tres llaves y cuatro hijos por nodo.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/120ee890c689e053.mp4">
 <aside class="notes" data-markdown="">Tres llaves dividen los valores en cuatro rangos, y cada rango tiene su propio puntero hacia un hijo.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ab109d2310a81a0d.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/126c9f25031f0204.mp4">
 <aside class="notes" data-markdown="">Este es un árbol B más completo. Arriba está un nodo interno, y abajo, las hojas.</aside>
@@ -95,169 +127,358 @@
 <aside class="notes" data-markdown="">Además, cada hoja apunta a la siguiente, formando una lista enlazada ordenada de izquierda a derecha.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e6ed61cdd28aa8ac.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/144996d77bcd2cf2.mp4">
-<aside class="notes" data-markdown="">Busquemos la llave sesenta. Empezamos siempre en la raíz.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/68bd81b07ac295cd.mp4">
+<aside class="notes" data-markdown="">Busquemos la llave sesenta. ¿Por qué hijo de la raíz deberíamos bajar?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b633e24e6acf3e9d.mp4">
-<aside class="notes" data-markdown="">Sesenta es mayor o igual que cincuenta y menor que setenta, así que bajamos por el tercer puntero.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/eeb3044706a01c88.mp4">
+<aside class="notes" data-markdown="">Pausa: que los estudiantes predigan el resultado de «Buscar 60».</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/55457157974a615e.mp4">
-<aside class="notes" data-markdown="">En la hoja recorremos sus pocas llaves y encontramos el sesenta.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0770dec530ad883c.mp4">
+<aside class="notes" data-markdown="">Empezamos en la raíz y leemos sus llaves en orden: cincuenta es menor o igual que sesenta, pero setenta ya es mayor.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/99472464ccb73d9c.mp4">
-<aside class="notes" data-markdown="">Toda búsqueda termina en una hoja, y todas las hojas están a la misma profundidad. El costo es siempre la altura del árbol.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f827ae62050f4ec4.mp4">
+<aside class="notes" data-markdown="">Así que bajamos por el tercer puntero, hasta la hoja que contiene los valores entre cincuenta y sesenta y nueve.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a13b9db5cde17c1.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/434cb4bb7c5b876f.mp4">
+<aside class="notes" data-markdown="">En la hoja encontramos el sesenta. Leímos solo dos nodos: toda búsqueda cuesta la altura del árbol.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3e3e6edeb054c594.mp4">
-<aside class="notes" data-markdown="">Las hojas enlazadas brillan en las consultas por rango. Pidamos todas las llaves entre treinta y cinco y sesenta y cinco.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/64a843d921357c77.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/51acd649d488f6a7.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bf3fde55541543d9.mp4">
+<aside class="notes" data-markdown="">Ahora pidamos todas las llaves entre treinta y cinco y sesenta y cinco. ¿Cuántas hojas habrá que leer?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ade0fbc605964079.mp4">
+<aside class="notes" data-markdown="">Pausa: que los estudiantes predigan el resultado de «Llaves entre 35 y 65».</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1f6a67f3ba900a0e.mp4">
 <aside class="notes" data-markdown="">Primero bajamos, como en una búsqueda normal, hasta la hoja donde estaría el treinta y cinco.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/27a9d807b9338a49.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2f46b55bfa1422b6.mp4">
 <aside class="notes" data-markdown="">Desde ahí avanzamos hacia la derecha por la lista de hojas, sin volver a subir al árbol.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/939756d170955342.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/847c0591a3462ee2.mp4">
 <aside class="notes" data-markdown="">Al llegar al setenta, que ya es mayor que sesenta y cinco, nos detenemos. El resultado es cuarenta, cincuenta y sesenta.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bf70f89426d596a6.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/940c433188f91263.mp4">
 <aside class="notes" data-markdown="">El costo es la altura del árbol más las hojas que recorremos. Por eso los árboles B más son ideales para consultas por rango.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b6ea66b5889e64c0.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/921b0c5d24ca354c.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ae27c0d41d4c059f.mp4">
-<aside class="notes" data-markdown="">Construyamos un árbol desde cero. Insertamos diez, veinte y treinta: caben en una sola hoja, que también es la raíz.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2cc3ed873f843aca.mp4">
+<aside class="notes" data-markdown="">Empezamos con un árbol vacío. Insertamos el diez.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/5a5eac9dde6536c5.mp4">
-<aside class="notes" data-markdown="">Al insertar cuarenta, la hoja queda con cuatro llaves. Eso supera el máximo de tres: hay que dividirla.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2e1b65a9fc32f57f.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 10? ¿Se desborda algún nodo?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ac0ae96b74f0fc58.mp4">
-<aside class="notes" data-markdown="">La hoja se parte en dos hojas de dos llaves. La primera llave de la hoja derecha, el treinta, se copia hacia arriba.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7e17b8eb36517ee9.mp4">
+<aside class="notes" data-markdown="">La raíz es una hoja con una sola llave.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/024a718c8df4029e.mp4">
-<aside class="notes" data-markdown="">Fíjate en que el treinta sigue en la hoja: en un árbol B más, toda llave debe estar en una hoja. Arriba solo queda una copia.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/74c0f1f76e4c9407.mp4">
+<aside class="notes" data-markdown="">Insertamos el veinte.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7eb8b7dc4ab50d0c.mp4">
-<aside class="notes" data-markdown="">Al insertar cincuenta, sesenta, setenta y ochenta, ocurren dos divisiones más del mismo tipo. La raíz se llena.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c9033021e9322799.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 20? ¿Se desborda algún nodo?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ce40e0316c8e2b13.mp4">
-<aside class="notes" data-markdown="">El noventa cabe en la última hoja sin problema.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1fe3a59a64eb514c.mp4">
+<aside class="notes" data-markdown="">Cabe en la misma hoja, en orden.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9ebc2897dc71a42c.mp4">
-<aside class="notes" data-markdown="">Ahora insertamos noventa y cinco. La última hoja se desborda con cuatro llaves.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6321d54cb58167e8.mp4">
+<aside class="notes" data-markdown="">Insertamos el treinta.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/01902d25ab60ae21.mp4">
-<aside class="notes" data-markdown="">Se divide igual que antes, y el noventa se copia hacia arriba. Pero ahora la raíz queda con cuatro llaves: también se desborda.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2fca2ecb667232d7.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 30? ¿Se desborda algún nodo?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6694682e331be848.mp4">
-<aside class="notes" data-markdown="">Un nodo interno se divide distinto: la llave del medio, el setenta, sube y deja de estar en ese nivel. No se copia, se mueve.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/51b9157cf4217646.mp4">
+<aside class="notes" data-markdown="">También cabe: la hoja queda llena, con tres llaves.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f1c949dfd9a35f62.mp4">
-<aside class="notes" data-markdown="">Como el setenta sube a una raíz nueva, el árbol gana un nivel. Los árboles B más crecen por la raíz, no por las hojas.
-
-Por eso todas las hojas siguen a la misma profundidad. El árbol está siempre balanceado, sin rotaciones.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3572f843d11ac161.mp4">
+<aside class="notes" data-markdown="">Insertamos el cuarenta. ¿Qué pasará con una hoja que ya está llena?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/15461b82148323df.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/02ad0a572c5f9838.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 40? ¿Se desborda algún nodo?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7abaa7cde3a93a07.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7c175bb29b04aec5.mp4">
+<aside class="notes" data-markdown="">La hoja queda con cuatro llaves y se desborda: hay que dividirla.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a96320598ee5984.mp4">
+<aside class="notes" data-markdown="">Se parte en dos hojas de dos llaves, y la primera llave de la derecha, el treinta, se copia hacia arriba. El treinta sigue en la hoja.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/37d852aef934cf4e.mp4">
+<aside class="notes" data-markdown="">Insertamos el cincuenta. ¿Por qué hijo baja?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/61eec3761d5b0fbb.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 50? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/faf61e29f06defb1.mp4">
+<aside class="notes" data-markdown="">Baja por la derecha y cabe en la hoja treinta, cuarenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/99a9aedb964e80fe.mp4">
+<aside class="notes" data-markdown="">Insertamos el sesenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/39f723fdabb6335c.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 60? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2ceafa16a2dbd85f.mp4">
+<aside class="notes" data-markdown="">La hoja treinta, cuarenta, cincuenta queda con cuatro llaves: se desborda.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3ac94cf862bbf6e1.mp4">
+<aside class="notes" data-markdown="">Se divide igual, y el cincuenta se copia a la raíz.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/387a522a7685d777.mp4">
+<aside class="notes" data-markdown="">Insertamos el setenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1369d70f99a01754.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 70? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/044a2df7d817a85e.mp4">
+<aside class="notes" data-markdown="">Cabe en la última hoja.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/fb8f776c8378ec8e.mp4">
+<aside class="notes" data-markdown="">Insertamos el ochenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f85c215821cd5ef9.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 80? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0b5d65020f1454fc.mp4">
+<aside class="notes" data-markdown="">El ochenta desborda la última hoja.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d38aaf093452e401.mp4">
+<aside class="notes" data-markdown="">Se divide, el setenta sube como copia, y la raíz queda llena con tres llaves.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/918f3091b27de89f.mp4">
+<aside class="notes" data-markdown="">Insertamos el noventa.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/28e18b460c78b085.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 90? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e035685c5d0ad411.mp4">
+<aside class="notes" data-markdown="">Cabe en la última hoja sin problema.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a71ba4208e68f7c2.mp4">
+<aside class="notes" data-markdown="">Insertamos el noventa y cinco. ¿Qué pasará esta vez?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/96a1c5a988960e6d.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿dónde cae el 95? ¿Se desborda algún nodo?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/83be4b59f15a0811.mp4">
+<aside class="notes" data-markdown="">La última hoja se desborda y se divide: el noventa se copia hacia arriba. Pero ahora la raíz queda con cuatro llaves.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/242368d29bb7e886.mp4">
+<aside class="notes" data-markdown="">Un nodo interno se divide distinto: la llave del medio, el setenta, sube y no se repite. Se mueve, no se copia.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9e4a0d7f02c8183f.mp4">
+<aside class="notes" data-markdown="">Como el setenta sube a una raíz nueva, el árbol gana un nivel. Los árboles B más crecen por la raíz, y todas las hojas siguen a la misma profundidad.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b97186812b14ef2e.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0fbe882d3ba90b5b.mp4">
 <aside class="notes" data-markdown="">Volvamos al supuesto del principio. Esos bloques costosos son páginas de disco, y la memoria es muchísimo más rápida que el disco.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f8ed9d31bc31cb00.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/57881126326f5c72.mp4">
 <aside class="notes" data-markdown="">Una lectura de disco puede tardar entre mil y cien mil veces más que una lectura de memoria. Por eso contamos lecturas y no comparaciones.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/35bdd79bdc041336.mp4">
-<aside class="notes" data-markdown="">Por eso cada nodo del árbol B más ocupa exactamente una página de disco. Leer un nodo cuesta una sola lectura, sin importar cuántas llaves tenga.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b4b117cb844a9973.mp4">
+<aside class="notes" data-markdown="">Por eso cada nodo del árbol B más ocupa exactamente una página de disco, de dieciséis kilobytes en MySQL InnoDB. Leer un nodo es una sola lectura.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7334109cf342bb51.mp4">
-<aside class="notes" data-markdown="">Si en una página caben unas doscientas llaves, nuestros diez millones de estudiantes quedan a cuatro lecturas, contra unas veinticuatro del árbol binario.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f24d2065375ea7b6.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b78119ae45c60294.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6b310a8706cd0617.mp4">
+<aside class="notes" data-markdown="">Hagamos una cuenta aproximada. Supongamos registros de un kilobyte, páginas de dieciséis kilobytes y unas doscientas llaves por página.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/fe717c4c490f869c.mp4">
-<aside class="notes" data-markdown="">Con cuatro niveles y doscientos hijos por nodo, hay ocho millones de hojas.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/899b3cbb2927881f.mp4">
+<aside class="notes" data-markdown="">La tabla completa ocupa unos diez gigabytes. El índice tiene cincuenta mil hojas, unos ochocientos megabytes.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/64e1ceeeee5d24a2.mp4">
-<aside class="notes" data-markdown="">Con doscientas llaves por hoja, son mil seiscientos millones de llaves a solo cuatro lecturas.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7e066ffd70ca88a5.mp4">
+<aside class="notes" data-markdown="">Y sus niveles altos son apenas doscientas cincuenta y tres páginas, unos cuatro megabytes, que caben sin problema en memoria.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6e67f799950b9a25.mp4">
-<aside class="notes" data-markdown="">En la práctica, la raíz y los niveles altos se quedan en memoria, así que muchas búsquedas leen apenas una o dos páginas.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9eceed039f1d202b.mp4">
+<aside class="notes" data-markdown="">El tiempo de una búsqueda es el número de lecturas por la latencia de cada lectura.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a29140bfa86fe30b.mp4">
-<aside class="notes" data-markdown="">Por eso los índices de muchas bases de datos, como InnoDB de MySQL, son árboles B más.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f9af1e723a676d07.mp4">
+<aside class="notes" data-markdown="">En un disco duro, el árbol binario con veinticuatro lecturas tarda unos doscientos cuarenta milisegundos. El árbol B más, con cuatro, unos cuarenta.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/084ae1be74698ad3.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8da136b6e30ba67b.mp4">
+<aside class="notes" data-markdown="">Y si los niveles altos ya están en memoria, basta leer la hoja: una sola lectura, diez milisegundos en disco duro o una décima de milisegundo en SSD.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/4af9bf2e7124638e.mp4">
-<aside class="notes" data-markdown="">Resumamos. Cuando leer un bloque es caro, lo que importa es cuántos bloques leemos.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a894b3777e4d6e4a.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/193f10ac50d9fbd8.mp4">
-<aside class="notes" data-markdown="">El árbol B más guarda muchas llaves por nodo, así que es bajo y ancho.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/12fc10d5a9c9296c.mp4">
+<aside class="notes" data-markdown="">Con un orden de unos doscientos, cada nodo tiene unos doscientos hijos. Veamos cuánto crece el árbol por nivel.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/60f04a798d2545b3.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/782226cbe449e729.mp4">
+<aside class="notes" data-markdown="">La raíz tiene doscientos hijos, el siguiente nivel cuarenta mil nodos, y el cuarto nivel, ocho millones de hojas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2f67caad81fbf85a.mp4">
+<aside class="notes" data-markdown="">Con doscientas llaves por hoja, son mil seiscientos millones de llaves, a solo cuatro lecturas. Por eso los índices de MySQL InnoDB son árboles B más.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/91e7f6200c8d22b3.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cbab634e870a4d6b.mp4">
+<aside class="notes" data-markdown="">Resumamos. Cuando leer un nodo es caro, lo que importa es cuántos nodos leemos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/75ba90f5fb1a34a1.mp4">
+<aside class="notes" data-markdown="">Un árbol B más de orden alto guarda muchas llaves por nodo, así que es bajo y ancho.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e54dcf049f2249d4.mp4">
 <aside class="notes" data-markdown="">Los nodos internos solo guían, y las hojas guardan todas las llaves con sus datos.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1e3b8681111fdc49.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/af399513e100b6ee.mp4">
 <aside class="notes" data-markdown="">Las hojas enlazadas permiten recorrer rangos sin volver a subir.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e2edae3699026292.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c25e0209c9e6974c.mp4">
 <aside class="notes" data-markdown="">Y al insertar, los nodos llenos se dividen y el árbol crece por la raíz, siempre balanceado.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a2e77fd0d243c7fd.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f140f4e48775f461.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c076ec1fd593333e.mp4">
-<aside class="notes" data-markdown="">Ahora veamos el código, con el estilo del curso: sin clases, solo diccionarios creados por funciones new.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7fba44a8c502ce97.mp4">
+<aside class="notes" data-markdown="">Ahora construyamos el código paso a paso, con el estilo del curso: sin clases, solo diccionarios y funciones.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c468284a287418ce.mp4">
-<aside class="notes" data-markdown="">Un nodo guarda si es hoja, sus llaves y, en un array list del curso, los valores si es hoja o los hijos si es interno. La hoja apunta a la siguiente con next.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/dac07f5a0f274ec5.mp4">
+<aside class="notes" data-markdown="">Empezamos con el esqueleto: todas las firmas, con pass. Luego llenaremos una función a la vez.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a4e676f63d47871.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/71767591d4e74d89.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ab61b7163cf84403.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1ad97b570fd7f1aa.mp4">
+<aside class="notes" data-markdown="">Primero new map. Igual que la tabla de hash del curso guarda su capacidad, el árbol guarda su orden, y empieza sin raíz.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/095a511d9045e1ce.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer new_map?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/da07a460eba5d51b.mp4">
+<aside class="notes" data-markdown="">Luego new node: si es hoja, sus llaves, los valores si es hoja o los hijos si es interno, y next para enlazar hojas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9098aeaae19f9adf.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer new_node?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0c7f8e085f9b4159.mp4">
+<aside class="notes" data-markdown="">El orden se pasa como parámetro a las funciones que lo necesitan. Con orden cuatro, un nodo admite hasta tres llaves.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cb24d287ef0725a7.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/18e2923defc34b84.mp4">
 <aside class="notes" data-markdown="">La pieza que usan todas las operaciones es child pos: cuenta cuántas llaves del nodo son menores o iguales que la buscada.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d4e39a0b4a609061.mp4">
-<aside class="notes" data-markdown="">Con las llaves treinta, cincuenta y setenta, el sesenta da posición dos: el tercer hijo. La comparación usa default compare, que devuelve cero, uno o menos uno.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e56e3b285484f815.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer child_pos?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/59ca271c416c9751.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d013934c53c4627a.mp4">
+<aside class="notes" data-markdown="">Sigámosla para insertar el sesenta y cinco. Cada vez que lee una llave, la vemos resaltada en el árbol.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f4dafd79b955a56f.mp4">
-<aside class="notes" data-markdown="">La búsqueda llama a get node sobre la raíz. Sigámosla línea por línea, buscando el sesenta.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/baaddaa4ba049aae.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué posición devolverá child_pos para 65 en [30, 50, 70]?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/acc5303238cf4d6f.mp4">
-<aside class="notes" data-markdown="">En un nodo interno baja recursivamente al hijo elegido. En la hoja compara la llave anterior a pos y devuelve su valor.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a95f19ba2c9ea72a.mp4">
+<aside class="notes" data-markdown="">Devuelve la posición dos: el tercer hijo. Esa flecha une la línea de código con el lugar del árbol donde caerá la inserción.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/4bba0375a238a2b0.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/5f580ec76c7dcf60.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a67e0f463d683917.mp4">
-<aside class="notes" data-markdown="">Para el rango de treinta y cinco a sesenta y cinco, keys range baja recursivamente hasta la hoja inicial.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6d280918652bb57a.mp4">
+<aside class="notes" data-markdown="">Ahora get, que solo llama a get node sobre la raíz, y get node, que hace el trabajo.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e66fc2a6c7da94fd.mp4">
-<aside class="notes" data-markdown="">Luego recorre las hojas con next, agrega a list key las llaves del rango, y termina al ver la primera llave mayor que sesenta y cinco.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/222cab98b239dd84.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer get_node?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/73261ce031c3579d.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0602abb0b12879e8.mp4">
+<aside class="notes" data-markdown="">Busquemos el sesenta, despacio. En el árbol, el recuadro naranja es el nodo actual, y el amarillo la llave o el hijo que se está leyendo.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/025c1ea08721a4fb.mp4">
-<aside class="notes" data-markdown="">Insertemos el cuarenta en una hoja llena. Put llama a insert node, que inserta en la hoja y detecta el desborde.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8b1e0ca709cb9d89.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿cuántos nodos leerá get para encontrar el 60?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/636b0618bafe5053.mp4">
-<aside class="notes" data-markdown="">Split leaf copia la primera llave de la hoja derecha, y put crea una raíz nueva porque la división llegó hasta arriba.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/61faea4582298b72.mp4">
+<aside class="notes" data-markdown="">En un nodo interno baja recursivamente al hijo elegido. En la hoja compara la llave anterior a pos y devuelve su valor. Leyó dos nodos.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6cfc4bd7b597e6c1.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/457e2847877aacde.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/42ffe4828b59831f.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/47adf01fe0d1a7ad.mp4">
+<aside class="notes" data-markdown="">Keys llama a keys range con una lista vacía, que se va llenando con la respuesta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/0c69867726c364f2.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer keys_range?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/104b46b60ac72971.mp4">
+<aside class="notes" data-markdown="">Para el rango de treinta y cinco a sesenta y cinco, keys range baja recursivamente hasta la hoja inicial y luego camina por next.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/792bd8570eb0aa03.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué llaves terminarán en list_key, y cuándo se detiene?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3c6d6cb9849e929c.mp4">
+<aside class="notes" data-markdown="">Agrega a list key las llaves del rango, y termina al ver la primera llave mayor que sesenta y cinco.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/801c8ef6c264dc18.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2bfa0a12de4b04cc.mp4">
+<aside class="notes" data-markdown="">Put crea la raíz si el árbol está vacío, y llama a insert node pasándole el orden.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6e06538a7b8a4cda.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer put?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2b042b6198cc0d99.mp4">
+<aside class="notes" data-markdown="">Insert node baja recursivamente, inserta en la hoja, y si el nodo llega a tener tantas llaves como el orden, lo divide.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3b2c74e64e47a3bf.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer insert_node?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/fe0d18fe1266fcf8.mp4">
+<aside class="notes" data-markdown="">Split leaf parte la hoja en dos y copia hacia arriba la primera llave de la derecha.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/57188bcca66d9fd8.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer split_leaf?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bde0c03c10ab042c.mp4">
+<aside class="notes" data-markdown="">Split inner parte un nodo interno, pero mueve hacia arriba la llave del medio, sin dejar copia.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8e87137d243d8eb9.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué debería hacer split_inner?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/19ee025bacb0f90e.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f9f1b984b4b7939a.mp4">
+<aside class="notes" data-markdown="">Insertemos el cuarenta en una hoja llena y sigamos cada línea.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8fdb2e00682c872c.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué funciones se llamarán, y en qué orden?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/61af56d8c4bda111.mp4">
+<aside class="notes" data-markdown="">Split leaf copió el treinta hacia arriba, y put creó una raíz nueva porque la división llegó hasta arriba.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cb5f1ecad6e28f1a.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bab088525d37b89f.mp4">
 <aside class="notes" data-markdown="">Ahora el noventa y cinco: la hoja se divide, y el nodo interno que recibe la copia también se desborda.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8c115725b9104d0a.mp4">
-<aside class="notes" data-markdown="">Split inner mueve la llave del medio hacia arriba en lugar de copiarla, y put crea la nueva raíz. El árbol crece un nivel.</aside>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2ede8d025caf3852.mp4">
+<aside class="notes" data-markdown="">Pausa: ¿qué llave terminará en la nueva raíz?</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3a472e26884475e4.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ad73c8727d9c4bf5.mp4">
+<aside class="notes" data-markdown="">Split inner movió el setenta hacia arriba, y put creó la nueva raíz. El árbol creció un nivel.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/daa58022b050c7ac.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
 </section>
 <section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/93628ced4bd750a1.mp4">
 <aside class="notes" data-markdown="">Eso es el árbol B más: pocos niveles, hojas enlazadas, y divisiones que lo mantienen balanceado. En el próximo video veremos las colas de prioridad.</aside>
 </section>
-<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/efc779b9bcfe8cc1.mp4">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/fa45e719eb824f9c.mp4">
+<aside class="notes" data-markdown="">Cerrar esta parte y pasar a la siguiente sección.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/588fd8b458a688a7.mp4">
+<aside class="notes" data-markdown="">Imagen final: un árbol B+ de orden 4 completo, para preguntas.</aside>
 </section>
 </div>
 </div>
