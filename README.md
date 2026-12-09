@@ -5,3 +5,7 @@ Slide decks for Data Structures and Algorithms (ISIS1225), built with [Manim](ht
 - Live site: https://crola1702.github.io/DSA-Resources/
 - Add a deck: export it with `manim-slides convert <Scene> slides/<topic>/index.html --to html`, keep its `_assets` folder next to it, and link it from `index.html`.
 - Presenter view: press `S` in a deck.
+
+## Sources
+
+- B+ tree deck: source in `src/bplus-tree/`, full build notes (Spanish) in [`docs/bplus-tree-slides.md`](docs/bplus-tree-slides.md).
