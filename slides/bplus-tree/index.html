@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Manim Slides</title>
+<link href="EDA10BPlusSlides_assets/reveal.css" rel="stylesheet"/>
+<link href="EDA10BPlusSlides_assets/black.css" rel="stylesheet"/>
+<!-- Theme used for syntax highlighting of code -->
+<!-- <link rel="stylesheet" href="lib/css/zenburn.css"> -->
+<link href="EDA10BPlusSlides_assets/zenburn.css" rel="stylesheet"/>
+<!-- <link rel="stylesheet" href="index.css"> -->
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1c050c2fb29eb96c.mp4" data-background-video-muted="">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/94f1b96e9768114c.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/2245e8c91c4f9224.mp4">
+<aside class="notes" data-markdown="">Imagina el registro académico de una universidad enorme: diez millones de estudiantes, cada uno con su código.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a5d2f8dde845928.mp4">
+<aside class="notes" data-markdown="">Necesitamos tres cosas: buscar un código, listar todos los códigos de un rango, y agregar estudiantes nuevos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7192600af9042655.mp4">
+<aside class="notes" data-markdown="">Y un supuesto clave: los datos están en bloques de cien registros, y leer un bloque es muy costoso. Contaremos lecturas de bloques.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9c50f02ec0870f14.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a43fa0bf9d9a0162.mp4">
+<aside class="notes" data-markdown="">Diez millones de registros son cien mil bloques. Si los leemos uno por uno, una búsqueda puede costar cien mil lecturas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d680851b0a4e5f3f.mp4">
+<aside class="notes" data-markdown="">Si los bloques están ordenados, la búsqueda binaria baja a unas diecisiete lecturas. Mucho mejor.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cb13f9eeddd47490.mp4">
+<aside class="notes" data-markdown="">Pero insertar un estudiante nuevo en orden obliga a correr, en promedio, la mitad de los bloques. Eso no sirve.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9e08f5cc41a1486f.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/5f2478977d41570a.mp4">
+<aside class="notes" data-markdown="">Un árbol binario de búsqueda balanceado, como el rojo-negro, resuelve las tres operaciones en tiempo logarítmico.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/39d854e429119d44.mp4">
+<aside class="notes" data-markdown="">Pero aquí cada nodo vive en su propio bloque. Bajar un nivel es una lectura costosa más.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9773eaadaf797b72.mp4">
+<aside class="notes" data-markdown="">Con diez millones de llaves, la altura es de unos veinticuatro niveles, y en un rojo-negro puede llegar a cuarenta y seis. Demasiadas lecturas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ffc34afe93823d72.mp4">
+<aside class="notes" data-markdown="">Y una consulta por rango es peor: recorre el árbol subiendo y bajando, y cada nodo visitado puede estar en un bloque distinto.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c37b207977318bcb.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/cf0df8490a9146ae.mp4">
+<aside class="notes" data-markdown="">¿Y si cada nodo ocupara un bloque entero, con cientos de llaves y cientos de hijos?</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d78e7671c0c9af72.mp4">
+<aside class="notes" data-markdown="">El árbol quedaría bajo y ancho: con diez millones de llaves, bastan unas cuatro lecturas. Esa es la idea del árbol B más.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/99b0a9e916296cd1.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3f2ec7dd50147c4f.mp4">
+<aside class="notes" data-markdown="">El árbol B lo publicaron Rudolf Bayer y Edward McCreight en 1970, cuando trabajaban en los laboratorios de investigación de Boeing.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/4eb42401c69dbd77.mp4">
+<aside class="notes" data-markdown="">¿Qué significa la B? Nadie lo sabe con certeza: los autores nunca lo explicaron. Balanceado, ancho, Bayer o Boeing son solo conjeturas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/34147c9d79619ace.mp4">
+<aside class="notes" data-markdown="">El signo más sí tiene un significado claro: marca la variante que guarda todos los datos en las hojas y las enlaza en orden.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/22b2431a351cc011.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e69c58467d34323b.mp4">
+<aside class="notes" data-markdown="">Cada nodo guarda varias llaves ordenadas. Aquí usaremos orden cuatro: hasta tres llaves y cuatro hijos por nodo.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/120ee890c689e053.mp4">
+<aside class="notes" data-markdown="">Tres llaves dividen los valores en cuatro rangos, y cada rango tiene su propio puntero hacia un hijo.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ab109d2310a81a0d.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/126c9f25031f0204.mp4">
+<aside class="notes" data-markdown="">Este es un árbol B más completo. Arriba está un nodo interno, y abajo, las hojas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3fe7fc9522c7215f.mp4">
+<aside class="notes" data-markdown="">Los nodos internos solo guían la búsqueda. Sus llaves son copias que indican hacia dónde bajar.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/125c02589b8b9984.mp4">
+<aside class="notes" data-markdown="">Las hojas, en cambio, contienen todas las llaves junto con sus datos. Toda la información vive en el último nivel.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/11cc948fc2561134.mp4">
+<aside class="notes" data-markdown="">Además, cada hoja apunta a la siguiente, formando una lista enlazada ordenada de izquierda a derecha.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e6ed61cdd28aa8ac.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/144996d77bcd2cf2.mp4">
+<aside class="notes" data-markdown="">Busquemos la llave sesenta. Empezamos siempre en la raíz.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b633e24e6acf3e9d.mp4">
+<aside class="notes" data-markdown="">Sesenta es mayor o igual que cincuenta y menor que setenta, así que bajamos por el tercer puntero.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/55457157974a615e.mp4">
+<aside class="notes" data-markdown="">En la hoja recorremos sus pocas llaves y encontramos el sesenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/99472464ccb73d9c.mp4">
+<aside class="notes" data-markdown="">Toda búsqueda termina en una hoja, y todas las hojas están a la misma profundidad. El costo es siempre la altura del árbol.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a13b9db5cde17c1.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3e3e6edeb054c594.mp4">
+<aside class="notes" data-markdown="">Las hojas enlazadas brillan en las consultas por rango. Pidamos todas las llaves entre treinta y cinco y sesenta y cinco.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/51acd649d488f6a7.mp4">
+<aside class="notes" data-markdown="">Primero bajamos, como en una búsqueda normal, hasta la hoja donde estaría el treinta y cinco.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/27a9d807b9338a49.mp4">
+<aside class="notes" data-markdown="">Desde ahí avanzamos hacia la derecha por la lista de hojas, sin volver a subir al árbol.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/939756d170955342.mp4">
+<aside class="notes" data-markdown="">Al llegar al setenta, que ya es mayor que sesenta y cinco, nos detenemos. El resultado es cuarenta, cincuenta y sesenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/bf70f89426d596a6.mp4">
+<aside class="notes" data-markdown="">El costo es la altura del árbol más las hojas que recorremos. Por eso los árboles B más son ideales para consultas por rango.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b6ea66b5889e64c0.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ae27c0d41d4c059f.mp4">
+<aside class="notes" data-markdown="">Construyamos un árbol desde cero. Insertamos diez, veinte y treinta: caben en una sola hoja, que también es la raíz.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/5a5eac9dde6536c5.mp4">
+<aside class="notes" data-markdown="">Al insertar cuarenta, la hoja queda con cuatro llaves. Eso supera el máximo de tres: hay que dividirla.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ac0ae96b74f0fc58.mp4">
+<aside class="notes" data-markdown="">La hoja se parte en dos hojas de dos llaves. La primera llave de la hoja derecha, el treinta, se copia hacia arriba.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/024a718c8df4029e.mp4">
+<aside class="notes" data-markdown="">Fíjate en que el treinta sigue en la hoja: en un árbol B más, toda llave debe estar en una hoja. Arriba solo queda una copia.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7eb8b7dc4ab50d0c.mp4">
+<aside class="notes" data-markdown="">Al insertar cincuenta, sesenta, setenta y ochenta, ocurren dos divisiones más del mismo tipo. La raíz se llena.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ce40e0316c8e2b13.mp4">
+<aside class="notes" data-markdown="">El noventa cabe en la última hoja sin problema.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/9ebc2897dc71a42c.mp4">
+<aside class="notes" data-markdown="">Ahora insertamos noventa y cinco. La última hoja se desborda con cuatro llaves.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/01902d25ab60ae21.mp4">
+<aside class="notes" data-markdown="">Se divide igual que antes, y el noventa se copia hacia arriba. Pero ahora la raíz queda con cuatro llaves: también se desborda.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6694682e331be848.mp4">
+<aside class="notes" data-markdown="">Un nodo interno se divide distinto: la llave del medio, el setenta, sube y deja de estar en ese nivel. No se copia, se mueve.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f1c949dfd9a35f62.mp4">
+<aside class="notes" data-markdown="">Como el setenta sube a una raíz nueva, el árbol gana un nivel. Los árboles B más crecen por la raíz, no por las hojas.
+
+Por eso todas las hojas siguen a la misma profundidad. El árbol está siempre balanceado, sin rotaciones.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/15461b82148323df.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7abaa7cde3a93a07.mp4">
+<aside class="notes" data-markdown="">Volvamos al supuesto del principio. Esos bloques costosos son páginas de disco, y la memoria es muchísimo más rápida que el disco.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f8ed9d31bc31cb00.mp4">
+<aside class="notes" data-markdown="">Una lectura de disco puede tardar entre mil y cien mil veces más que una lectura de memoria. Por eso contamos lecturas y no comparaciones.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/35bdd79bdc041336.mp4">
+<aside class="notes" data-markdown="">Por eso cada nodo del árbol B más ocupa exactamente una página de disco. Leer un nodo cuesta una sola lectura, sin importar cuántas llaves tenga.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/7334109cf342bb51.mp4">
+<aside class="notes" data-markdown="">Si en una página caben unas doscientas llaves, nuestros diez millones de estudiantes quedan a cuatro lecturas, contra unas veinticuatro del árbol binario.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/b78119ae45c60294.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/fe717c4c490f869c.mp4">
+<aside class="notes" data-markdown="">Con cuatro niveles y doscientos hijos por nodo, hay ocho millones de hojas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/64e1ceeeee5d24a2.mp4">
+<aside class="notes" data-markdown="">Con doscientas llaves por hoja, son mil seiscientos millones de llaves a solo cuatro lecturas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6e67f799950b9a25.mp4">
+<aside class="notes" data-markdown="">En la práctica, la raíz y los niveles altos se quedan en memoria, así que muchas búsquedas leen apenas una o dos páginas.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a29140bfa86fe30b.mp4">
+<aside class="notes" data-markdown="">Por eso los índices de muchas bases de datos, como InnoDB de MySQL, son árboles B más.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/084ae1be74698ad3.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/4af9bf2e7124638e.mp4">
+<aside class="notes" data-markdown="">Resumamos. Cuando leer un bloque es caro, lo que importa es cuántos bloques leemos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/193f10ac50d9fbd8.mp4">
+<aside class="notes" data-markdown="">El árbol B más guarda muchas llaves por nodo, así que es bajo y ancho.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/60f04a798d2545b3.mp4">
+<aside class="notes" data-markdown="">Los nodos internos solo guían, y las hojas guardan todas las llaves con sus datos.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/1e3b8681111fdc49.mp4">
+<aside class="notes" data-markdown="">Las hojas enlazadas permiten recorrer rangos sin volver a subir.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e2edae3699026292.mp4">
+<aside class="notes" data-markdown="">Y al insertar, los nodos llenos se dividen y el árbol crece por la raíz, siempre balanceado.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a2e77fd0d243c7fd.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c076ec1fd593333e.mp4">
+<aside class="notes" data-markdown="">Ahora veamos el código, con el estilo del curso: sin clases, solo diccionarios creados por funciones new.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/c468284a287418ce.mp4">
+<aside class="notes" data-markdown="">Un nodo guarda si es hoja, sus llaves y, en un array list del curso, los valores si es hoja o los hijos si es interno. La hoja apunta a la siguiente con next.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6a4e676f63d47871.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/ab61b7163cf84403.mp4">
+<aside class="notes" data-markdown="">La pieza que usan todas las operaciones es child pos: cuenta cuántas llaves del nodo son menores o iguales que la buscada.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/d4e39a0b4a609061.mp4">
+<aside class="notes" data-markdown="">Con las llaves treinta, cincuenta y setenta, el sesenta da posición dos: el tercer hijo. La comparación usa default compare, que devuelve cero, uno o menos uno.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/59ca271c416c9751.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/f4dafd79b955a56f.mp4">
+<aside class="notes" data-markdown="">La búsqueda llama a get node sobre la raíz. Sigámosla línea por línea, buscando el sesenta.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/acc5303238cf4d6f.mp4">
+<aside class="notes" data-markdown="">En un nodo interno baja recursivamente al hijo elegido. En la hoja compara la llave anterior a pos y devuelve su valor.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/4bba0375a238a2b0.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/a67e0f463d683917.mp4">
+<aside class="notes" data-markdown="">Para el rango de treinta y cinco a sesenta y cinco, keys range baja recursivamente hasta la hoja inicial.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/e66fc2a6c7da94fd.mp4">
+<aside class="notes" data-markdown="">Luego recorre las hojas con next, agrega a list key las llaves del rango, y termina al ver la primera llave mayor que sesenta y cinco.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/73261ce031c3579d.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/025c1ea08721a4fb.mp4">
+<aside class="notes" data-markdown="">Insertemos el cuarenta en una hoja llena. Put llama a insert node, que inserta en la hoja y detecta el desborde.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/636b0618bafe5053.mp4">
+<aside class="notes" data-markdown="">Split leaf copia la primera llave de la hoja derecha, y put crea una raíz nueva porque la división llegó hasta arriba.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/6cfc4bd7b597e6c1.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/42ffe4828b59831f.mp4">
+<aside class="notes" data-markdown="">Ahora el noventa y cinco: la hoja se divide, y el nodo interno que recibe la copia también se desborda.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/8c115725b9104d0a.mp4">
+<aside class="notes" data-markdown="">Split inner mueve la llave del medio hacia arriba en lugar de copiarla, y put crea la nueva raíz. El árbol crece un nivel.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/3a472e26884475e4.mp4">
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/93628ced4bd750a1.mp4">
+<aside class="notes" data-markdown="">Eso es el árbol B más: pocos niveles, hojas enlazadas, y divisiones que lo mantienen balanceado. En el próximo video veremos las colas de prioridad.</aside>
+</section>
+<section data-background-color="black" data-background-size="contain" data-background-video="EDA10BPlusSlides_assets/efc779b9bcfe8cc1.mp4">
+</section>
+</div>
+</div>
+<script src="EDA10BPlusSlides_assets/reveal.js"></script>
+<script src="EDA10BPlusSlides_assets/notes.js"></script>
+<!-- To include plugins, see: https://revealjs.com/plugins/ -->
+<script src="EDA10BPlusSlides_assets/markdown.js"></script>
+<!-- <script src="index.js"></script> -->
+<script>
+      Reveal.initialize({
+        /// The list of RevealJS plugins.
+        plugins: [ RevealMarkdown, RevealNotes ],
+        // The "normal" size of the presentation, aspect ratio will
+        // be preserved when the presentation is scaled to fit different
+        // resolutions. Can be specified using percentage units.
+        width: '100%',
+        height: '100%',
+        // Factor of the display size that should remain empty around
+        // the content
+        margin: 0.04,
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+        maxScale: 2.0,
+        // Display presentation control arrows
+        controls: true,
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+        // Display a presentation progress bar
+        progress: false,
+        // Display the page number of the current slide
+        // - true:    Show slide number
+        // - false:   Hide slide number
+        //
+        // Can optionally be set as a string that specifies the number formatting:
+        // - "h.v":   Horizontal . vertical slide number (default)
+        // - "h/v":   Horizontal / vertical slide number
+        // - "c":   Flattened slide number
+        // - "c/t":   Flattened slide number / total slides
+        //
+        // Alternatively, you can provide a function that returns the slide
+        // number for the current slide. The function should take in a slide
+        // object and return an array with one string [slideNumber] or
+        // three strings [n1,delimiter,n2]. See #formatSlideNumber().
+        slideNumber: true,
+        // Can be used to limit the contexts in which the slide number appears
+        // - "all":      Always show the slide number
+        // - "print":    Only when printing to PDF
+        // - "speaker":  Only in the speaker view
+        showSlideNumber: 'all',
+        // Use 1 based indexing for # links to match slide number (default is zero
+        // based)
+        hashOneBasedIndex: false,
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: false,
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: false,
+        // Enable support for jump-to-slide navigation shortcuts
+        jumpToSlide: true,
+        // Push each slide change to the browser history.  Implies `hash: true`
+        history: false,
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+        // Optional function that blocks keyboard events when retuning false
+        //
+        // If you set this to 'focused', we will only capture keyboard events
+        // for embedded decks when they are in focus
+        keyboardCondition: null,
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+        // Enable the slide overview mode
+        overview: true,
+        // Vertical centering of slides
+        center: true,
+        // Enables touch navigation on devices with touch input
+        touch: true,
+        // Loop the presentation
+        loop: false,
+        // Change the presentation direction to be RTL
+        rtl: false,
+        // Changes the behavior of our navigation directions.
+        //
+        // "default"
+        // Left/right arrow keys step between horizontal slides, up/down
+        // arrow keys step between vertical slides. Space key steps through
+        // all slides (both horizontal and vertical).
+        //
+        // "linear"
+        // Removes the up/down arrows. Left/right arrows step through all
+        // slides (both horizontal and vertical).
+        //
+        // "grid"
+        // When this is enabled, stepping left/right from a vertical stack
+        // to an adjacent vertical stack will land you at the same vertical
+        // index.
+        //
+        // Consider a deck with six slides ordered in two vertical stacks:
+        // 1.1    2.1
+        // 1.2    2.2
+        // 1.3    2.3
+        //
+        // If you're on slide 1.3 and navigate right, you will normally move
+        // from 1.3 -> 2.1. If "grid" is used, the same navigation takes you
+        // from 1.3 -> 2.3.
+        navigationMode: 'default',
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+        // Turns fragments on and off globally
+        fragments: true,
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+        // Flags if we should show a help overlay when the question-mark
+        // key is pressed
+        help: true,
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+        // Global override for autolaying embedded media (video/audio/iframe)
+        // - null:   Media will only autoplay if data-autoplay is present
+        // - true:   All media will autoplay, regardless of individual setting
+        // - false:  No media will autoplay, regardless of individual setting
+        autoPlayMedia: null,
+        // Global override for preloading lazy-loaded iframes
+        // - null:   Iframes with data-src AND data-preload will be loaded when within
+        //           the viewDistance, iframes with only data-src will be loaded when visible
+        // - true:   All iframes with data-src will be loaded when within the viewDistance
+        // - false:  All iframes with data-src will be loaded only when visible
+        preloadIframes: null,
+        // Can be used to globally disable auto-animation
+        autoAnimate: true,
+        // Optionally provide a custom element matcher that will be
+        // used to dictate which elements we can animate between.
+        autoAnimateMatcher: null,
+        // Default settings for our auto-animate transitions, can be
+        // overridden per-slide or per-element via data arguments
+        autoAnimateEasing: 'ease',
+        autoAnimateDuration: 1.0,
+        autoAnimateUnmatched: true,
+        // CSS properties that can be auto-animated. Position & scale
+        // is matched separately so there's no need to include styles
+        // like top/right/bottom/left, width/height or margin.
+        autoAnimateStyles: ['opacity', 'color', 'background-color', 'padding', 'font-size', 'line-height', 'letter-spacing', 'border-width', 'border-color', 'border-radius', 'outline', 'outline-offset'],
+        // Controls automatic progression to the next slide
+        // - 0:      Auto-sliding only happens if the data-autoslide HTML attribute
+        //           is present on the current slide or fragment
+        // - 1+:     All slides will progress automatically at the given interval
+        // - false:  No auto-sliding, even if data-autoslide is present
+        autoSlide: 0,
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+        // Use this method for navigation when auto-sliding (defaults to navigateNext)
+        autoSlideMethod: null,
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+        // Opens links in an iframe preview overlay
+        // Add `data-preview-link` and `data-preview-link="false"` to customize each link
+        // individually
+        previewLinks: false,
+        // Exposes the reveal.js API through window.postMessage
+        postMessage: true,
+        // Dispatches all reveal.js events to the parent window through postMessage
+        postMessageEvents: false,
+        // Focuses body when page changes visibility to ensure keyboard shortcuts work
+        focusBodyOnPageVisibilityChange: true,
+        // Transition style
+        transition: 'none', // none/fade/slide/convex/concave/zoom
+        // Transition speed
+        transitionSpeed: 'default', // default/fast/slow
+        // Transition style for full page slide backgrounds
+        backgroundTransition: 'none', // none/fade/slide/convex/concave/zoom
+        // The maximum number of pages a single slide can expand onto when printing
+        // to PDF, unlimited by default
+        pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+        // Prints each fragment on a separate slide
+        pdfSeparateFragments: true,
+        // Offset used to reduce the height of content within exported PDF pages.
+        // This exists to account for environment differences based on how you
+        // print to PDF. CLI printing options, like phantomjs and wkpdf, can end
+        // on precisely the total height of the document whereas in-browser
+        // printing has to end one pixel before.
+        pdfPageHeightOffset: -1,
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+        // The display mode that will be used to show slides
+        display: 'block',
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000
+      });
+      // Override SPACE to play / pause the video
+      Reveal.addKeyBinding(
+        {
+          keyCode: 32,
+          key: 'SPACE',
+          description: 'Play / pause video'
+        },
+        () => {
+          var currentVideos = Reveal.getCurrentSlide().slideBackgroundContentElement.getElementsByTagName("video");
+          if (currentVideos.length > 0) {
+            if (currentVideos[0].paused == true) currentVideos[0].play();
+            else currentVideos[0].pause();
+          } else {
+            Reveal.next();
+          }
+        }
+      );
+    </script>
+</body>
+</html>
